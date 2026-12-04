@@ -129,5 +129,12 @@
       document.body.appendChild(script);
 
     </script>
-  </body>
+  <button id="fs-btn" style="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9;padding:10px 18px;font-size:18px;font-weight:bold;border:0;border-radius:10px;background:rgba(255,255,255,.75)">⛶ 全画面</button>
+<script>
+(function(){var b=document.getElementById('fs-btn'),d=document.documentElement;
+function upd(){b.style.display=(document.fullscreenElement||document.webkitFullscreenElement)?'none':'block';}
+b.addEventListener('click',function(){var f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){var p=f.call(d);if(p&&p.then)p.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}).catch(function(){});}});
+document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);upd();})();
+</script>
+</body>
 </html>
