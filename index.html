@@ -137,5 +137,6 @@ function upd(){b.style.display=(document.fullscreenElement||document.webkitFulls
 b.addEventListener('click',function(){var f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){var p=f.call(d);if(p&&p.then)p.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}).catch(function(){});}});
 document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);upd();})();
 </script>
+<a href="credits.html" style="position:fixed;right:6px;bottom:4px;z-index:9;font-size:11px;color:#ccc">クレジット</a>
 </body>
 </html>
