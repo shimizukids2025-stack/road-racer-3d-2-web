@@ -53,8 +53,9 @@
 
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/web.loader.js";
+      var rrQ=(location.search.match(/q=(low|normal|high)/)||[])[1];try{rrQ=rrQ||localStorage.getItem('rrQ');}catch(e){}if(!/^(low|normal|high)$/.test(rrQ||''))rrQ='normal';window.rrQ=rrQ;if(location.search.indexOf('q='+rrQ)<0)history.replaceState(null,'','?q='+rrQ);
       var config = {
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad/i.test(navigator.userAgent) ? 1 : 2),
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad/i.test(navigator.userAgent) ? ({low:1,normal:1.5,high:2})[rrQ] : 2),
         arguments: [],
         dataUrl: buildUrl + "/web.data",
         frameworkUrl: buildUrl + "/web.framework.js",
@@ -135,6 +136,14 @@
 (function(){var b=document.getElementById('fs-btn'),d=document.documentElement;
 function upd(){b.style.display=(document.fullscreenElement||document.webkitFullscreenElement)?'none':'block';}
 b.addEventListener('click',function(){var f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){var p=f.call(d);if(p&&p.then)p.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}).catch(function(){});}});
+document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);upd();})();
+</script>
+<button id="q-btn" style="position:fixed;top:8px;left:calc(50% + 90px);z-index:9;padding:10px 14px;font-size:16px;font-weight:bold;border:0;border-radius:10px;background:rgba(255,255,255,.75)"></button>
+<script>
+(function(){var b=document.getElementById('q-btn'),n={low:'かるい',normal:'ふつう',high:'きれい'},nx={low:'normal',normal:'high',high:'low'};
+b.textContent='画質：'+n[window.rrQ];
+function upd(){b.style.display=(document.fullscreenElement||document.webkitFullscreenElement)?'none':'block';}
+b.addEventListener('click',function(){var q=nx[window.rrQ];try{localStorage.setItem('rrQ',q);}catch(e){}location.search='?q='+q;});
 document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);upd();})();
 </script>
 <a href="credits.html" style="position:fixed;right:6px;bottom:4px;z-index:9;font-size:11px;color:#ccc">クレジット</a>
