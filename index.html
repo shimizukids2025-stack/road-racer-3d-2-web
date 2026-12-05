@@ -54,7 +54,7 @@
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/web.loader.js";
       var config = {
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad/i.test(navigator.userAgent) ? 1.25 : 2),
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad/i.test(navigator.userAgent) ? 1 : 2),
         arguments: [],
         dataUrl: buildUrl + "/web.data",
         frameworkUrl: buildUrl + "/web.framework.js",
